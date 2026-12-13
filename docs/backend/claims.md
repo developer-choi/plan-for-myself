@@ -4,7 +4,7 @@ Next.js Route Handler와 raw SQL로도 충분한 규모였지만, 백엔드 학�
 
 ## 구성
 
-NestJS 서버(Railway) 하나가 PostgreSQL(Neon)을 사용합니다. 웹과 Android 앱이 같은 서버를 호출하도록 만들었습니다.
+NestJS 서버(Vercel Functions) 하나가 PostgreSQL(Neon)을 사용합니다. 웹과 Android 앱이 같은 서버를 호출하도록 만들었습니다.
 
 DB에 보내는 쿼리는 Drizzle ORM으로 작성하고, 테이블을 만들거나 바꾸는 마이그레이션도 서버의 Drizzle 마이그레이션(drizzle-kit)이 맡습니다.
 

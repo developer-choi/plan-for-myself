@@ -60,5 +60,5 @@ packages/shared                 : 타입 · 입력 한도와 문구 · 날짜 �
 - **폼**: react-hook-form, zod
 - **UI**: [`@developer-choi/design-system`(개인 디자인 시스템)](https://github.com/developer-choi/monorepo-playground/tree/master/packages/design-system), Sass
 - **테스트·품질**: Vitest, Testing Library, ESLint, Stylelint, Prettier, Commitlint
-- **빌드·배포**: Turborepo, Yarn workspaces, Vercel (웹), Railway (API 서버), EAS Build (Android 앱)
+- **빌드·배포**: Turborepo, Yarn workspaces, Vercel (웹·API 서버), EAS Build (Android 앱)
 - **모니터링**: Sentry

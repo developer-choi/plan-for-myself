@@ -14,7 +14,7 @@ export const GUEST_THROTTLE = {name: 'guest', ttl: minutes(GUEST_THROTTLE_MINUTE
 
 @Injectable()
 export class GuestThrottlerGuard extends ThrottlerGuard {
-  /* Railway 앞단은 프록시 단 수가 정해져 있지 않아 req.ip가 접속 IP가 아니다. 실제 접속 IP는 Railway가 넣는 X-Real-IP에 있다 */
+  /* Vercel 앞단 프록시를 거쳐 req.ip가 접속 IP가 아닐 수 있다. 실제 접속 IP는 Vercel이 넣는 X-Real-IP에 있다 */
   protected override getTracker(req: TrackedRequest): Promise<string> {
     const realIp = req.headers['x-real-ip'];
     const ip = typeof realIp === 'string' ? realIp : req.ip;
