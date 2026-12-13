@@ -1,15 +1,14 @@
 import {Injectable, Logger} from '@nestjs/common';
-import {Cron, CronExpression} from '@nestjs/schedule';
 import {DELETION_GRACE_DAYS} from '@plan-for-myself/shared/auth';
 import {UserRepository} from './user.repository';
 
+/* 매일 KST 4시(vercel.json crons의 UTC 19시)에 PurgeDeletedUsersController를 거쳐 실행된다 */
 @Injectable()
 export class PurgeDeletedUsersJob {
   private readonly logger = new Logger(PurgeDeletedUsersJob.name);
 
   constructor(private readonly userRepository: UserRepository) {}
 
-  @Cron(CronExpression.EVERY_DAY_AT_4AM, {timeZone: 'Asia/Seoul'})
   async run(): Promise<void> {
     const before = new Date(Date.now() - DELETION_GRACE_DAYS * MILLISECONDS_PER_DAY);
     const count = await this.userRepository.purgeDeletedUsers(before);

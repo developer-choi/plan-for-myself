@@ -77,7 +77,7 @@ describe('게스트 발급 API', () => {
       expect(Object.keys(response.headers).filter((name) => /rate|retry/i.test(name))).toEqual([]);
     });
 
-    it('한 IP가 한도를 넘어도 Railway가 전한 다른 IP는 200을 반환해야 한다', async () => {
+    it('한 IP가 한도를 넘어도 Vercel이 전한 다른 IP는 200을 반환해야 한다', async () => {
       await startAsGuestTimes(GUEST_LIMIT, CLIENT_IP);
 
       const response = await startAsGuest(OTHER_CLIENT_IP);

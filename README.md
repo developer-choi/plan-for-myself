@@ -15,7 +15,7 @@
 1. **달력**: 매일 공부시간과 실패한 것을 기록합니다
 2. **통계**: 어떤 실패를 반복하고, 어떤 실패를 줄였는지 지난달과 비교해 보여 줍니다
 
-이를 통해, 같은 실패를 반복하지 않도록 유도하고자 합니다.
+이렇게 같은 실패를 반복하지 않도록 유도하고자 합니다.
 
 웹과 Android 앱에서 같은 기능을 사용할 수 있습니다.
 
@@ -60,5 +60,5 @@ packages/shared                 : 타입 · 입력 한도와 문구 · 날짜 �
 - **폼**: react-hook-form, zod
 - **UI**: [`@developer-choi/design-system`(개인 디자인 시스템)](https://github.com/developer-choi/monorepo-playground/tree/master/packages/design-system), Sass
 - **테스트·품질**: Vitest, Testing Library, ESLint, Stylelint, Prettier, Commitlint
-- **빌드·배포**: Turborepo, Yarn workspaces, Vercel (웹), Railway (API 서버), EAS Build (Android 앱)
+- **빌드·배포**: Turborepo, Yarn workspaces, Vercel (웹·API 서버), EAS Build (Android 앱)
 - **모니터링**: Sentry
