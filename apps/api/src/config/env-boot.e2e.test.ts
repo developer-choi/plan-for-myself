@@ -43,5 +43,6 @@ describe('빌드한 서버의 기동 때 환경변수 검증', () => {
 const API_ROOT = path.resolve(import.meta.dirname, '../..');
 const BUILD_PARENT_DIR = path.join(API_ROOT, 'node_modules/.cache');
 const SHORT_SECRET = 'thirty-one-bytes-test-secret-x!';
-const BOOT_TIMEOUT_MS = 20_000;
-const BUILD_AND_BOOT_TIMEOUT_MS = 60_000;
+/* turbo가 여러 워크스페이스 테스트를 함께 실행하면 기동이 20초를 넘겨 끊겼다. 단독으로는 7초 안팎이다 */
+const BOOT_TIMEOUT_MS = 60_000;
+const BUILD_AND_BOOT_TIMEOUT_MS = 180_000;
