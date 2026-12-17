@@ -2,10 +2,11 @@ import {Suspense} from 'react';
 import type {Metadata} from 'next';
 import {notFound} from 'next/navigation';
 import classNames from 'classnames';
-import {dehydrate, HydrationBoundary, noop, QueryClient} from '@tanstack/react-query';
+import {dehydrate, HydrationBoundary, QueryClient} from '@tanstack/react-query';
 import {type CalendarMonth, getKoreanToday, parseMonth, toMonthParam} from '@plan-for-myself/shared/date';
 import {formatStatsTitle, isBeforeFirstRecord} from '@plan-for-myself/shared/study-record-stats';
-import {isFutureMonth} from '@plan-for-myself/shared/study-record';
+import {isFutureMonth, statsPath} from '@plan-for-myself/shared/study-record';
+import {redirectIfUnauthorized} from '@/auth/server-unauthorized';
 import HandledErrorBoundary from '@/shared/components/HandledErrorBoundary';
 import LoadingSpinner from '@/shared/components/LoadingSpinner';
 import layout from '@/shared/styles/layout.module.scss';
@@ -62,11 +63,15 @@ export default async function Page({params}: PageProps) {
 async function PrefetchedStats({month, today}: PrefetchedStatsProps) {
   const queryClient = new QueryClient();
   const overviewOptions = serverStudyRecordStatsQueries.overview.options(today);
+  /* 401만 로그인 화면으로 보내고 나머지 실패는 삼켜 머리를 남긴다 */
+  const ignoreUnlessUnauthorized = (error: unknown) => redirectIfUnauthorized(error, statsPath(month));
 
   await Promise.all([
-    queryClient.query(serverStudyRecordStatsQueries.monthly.options(toMonthParam(month), today)).catch(noop),
-    queryClient.query(overviewOptions).catch(noop),
-    queryClient.query(serverStudyRecordQueries.list.options(toMonthParam(month))).catch(noop),
+    queryClient
+      .query(serverStudyRecordStatsQueries.monthly.options(toMonthParam(month), today))
+      .catch(ignoreUnlessUnauthorized),
+    queryClient.query(overviewOptions).catch(ignoreUnlessUnauthorized),
+    queryClient.query(serverStudyRecordQueries.list.options(toMonthParam(month))).catch(ignoreUnlessUnauthorized),
   ]);
 
   const overview = queryClient.getQueryData(overviewOptions.queryKey);

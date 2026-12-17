@@ -13,6 +13,15 @@ export function toLoginUrl(pathWithSearch: string, reason?: LoginReason): LoginU
   return reason ? `${base}&${LOGIN_REASON_PARAM}=${reason}` : base;
 }
 
+export const SIGNED_OUT_URL = '/signed-out';
+
+/**
+ * 서버 렌더링은 세션 쿠키를 지울 수 없어, 쿠키를 지우고 로그인 화면으로 보내는 Route Handler 주소로 보낸다
+ */
+export function toSignedOutUrl(pathWithSearch: string): `${typeof SIGNED_OUT_URL}?redirect=${string}` {
+  return `${SIGNED_OUT_URL}?redirect=${encodeURIComponent(pathWithSearch)}`;
+}
+
 /**
  * null: 알 수 없는 이유이거나 이유가 없다
  */

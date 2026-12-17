@@ -1,5 +1,15 @@
 import {describe, expect, it} from 'vitest';
-import {readLoginReason, toLoginUrl} from '@/auth/redirect';
+import {readLoginReason, toLoginUrl, toSignedOutUrl} from '@/auth/redirect';
+
+describe('toSignedOutUrl()', () => {
+  describe('General cases', () => {
+    it('돌아올 경로를 담은 세션 종료 주소를 반환해야 한다', () => {
+      const path = '/study-records/2026/12';
+
+      expect(toSignedOutUrl(path)).toBe(`/signed-out?redirect=${encodeURIComponent(path)}`);
+    });
+  });
+});
 
 describe('toLoginUrl()', () => {
   describe('General cases', () => {
