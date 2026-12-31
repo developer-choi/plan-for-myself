@@ -19,7 +19,6 @@ export default defineConfig([
     },
     rules: {
       ...baseRules,
-      '@typescript-eslint/no-deprecated': 'error',
     },
   },
   testFilesConfig,
