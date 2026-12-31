@@ -6,6 +6,8 @@
 export const baseRules = {
   '@typescript-eslint/no-explicit-any': 'error',
   '@typescript-eslint/no-require-imports': 'error',
+  '@typescript-eslint/no-deprecated': 'error',
+  '@typescript-eslint/consistent-type-definitions': ['error', 'interface'],
   '@typescript-eslint/ban-ts-comment': 'error',
   '@typescript-eslint/no-unused-vars': [
     'error',
@@ -125,6 +127,20 @@ export const baseRules = {
     {
       selector: 'TSEnumDeclaration',
       message: 'enum 대신 as const 객체를 사용하세요.',
+    },
+    {
+      selector: 'TSAsExpression > TSAsExpression.expression',
+      message: 'as를 겹쳐 타입 검사를 끄지 마세요. 타입 가드로 좁히거나 원래 타입을 고치세요.',
+    },
+    {
+      selector:
+        "CallExpression[callee.type='MemberExpression'][callee.property.name='watch']:not([callee.object.name=/^(fs|chokidar)$/])",
+      message: 'react-hook-form의 watch() 대신 useWatch()를 사용하세요.',
+    },
+    {
+      selector:
+        "VariableDeclarator[init.callee.name=/^useForm(Context)?$/] > ObjectPattern > Property[key.name='watch']",
+      message: 'react-hook-form의 watch() 대신 useWatch()를 사용하세요.',
     },
     {
       selector:
