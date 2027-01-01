@@ -2,7 +2,7 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
   "installCommand": "yarn workspaces focus plan-for-myself api",
-  "buildCommand": "yarn build && if [ \"$VERCEL_ENV\" = \"production\" ]; then node --enable-source-maps dist/migrate.mjs; fi",
+  "buildCommand": "yarn build && node --enable-source-maps dist/vercel.mjs && if [ \"$VERCEL_ENV\" = \"production\" ]; then node --enable-source-maps dist/migrate.mjs; fi",
   "outputDirectory": "public",
   "fluid": true,
   "regions": ["sin1"],

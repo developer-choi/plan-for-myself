@@ -71,7 +71,7 @@ const POLICY_ITEMS: PolicyItem[] = [
   {
     title: '쓰는 곳',
     content:
-      '기록을 저장하고 통계를 보여주는 데 써요. 접속 IP는 웹 서버(Vercel)와 API 서버(Railway)가 요청을 처리하고 공격을 막는 데, 그리고 한 곳에서 게스트를 한꺼번에 많이 만드는 것을 막는 데 써요(앱에서 게스트를 만들 때는 API 서버가 IP별 횟수를 10분 동안 메모리에만 세고 지워요). 오류 정보는 서비스에서 난 오류를 찾아 고치는 데 써요. 위 정보는 서비스를 제공하는 데 필요해 동의 없이 처리해요',
+      '기록을 저장하고 통계를 보여주는 데 써요. 접속 IP는 웹·API 서버(Vercel)가 요청을 처리하고 공격을 막는 데, 그리고 한 곳에서 게스트를 한꺼번에 많이 만드는 것을 막는 데 써요(앱에서 게스트를 만들 때는 API 서버가 IP별 횟수를 10분 동안 메모리에만 세고 지워요). 오류 정보는 서비스에서 난 오류를 찾아 고치는 데 써요. 위 정보는 서비스를 제공하는 데 필요해 동의 없이 처리해요',
     basis: [
       '서비스 제공: 개인정보 보호법 제15조 제1항 제4호(계약 이행)',
       '오류 정보, 공격·게스트 남발을 막는 데 쓰는 접속 IP: 같은 항 제6호(정당한 이익)',
@@ -79,7 +79,7 @@ const POLICY_ITEMS: PolicyItem[] = [
   },
   {
     title: '보관 기간',
-    content: `회원 탈퇴한 뒤 ${DELETION_GRACE_DAYS}일이 지나고 그다음 파기 작업(매일 새벽 4시)이 돌 때까지, 게스트 계정은 삭제할 때까지 보관해요(아래 「삭제하는 방법」). 접속 IP는 우리 DB에는 남기지 않아요. 웹 서버(Vercel)와 API 서버(Railway)의 접속 기록에 남는 IP는 각 회사 개인정보 처리방침의 보관 기준을 따라요. 오류 정보는 Sentry 요금제의 보관 기간(현재 30일)이 지나면 자동으로 지워져요`,
+    content: `회원 탈퇴한 뒤 ${DELETION_GRACE_DAYS}일이 지나고 그다음 파기 작업(매일 새벽 4시)이 돌 때까지, 게스트 계정은 삭제할 때까지 보관해요(아래 「삭제하는 방법」). 접속 IP는 우리 DB에는 남기지 않아요. 웹·API 서버(Vercel)의 접속 기록에 남는 IP는 그 회사 개인정보 처리방침의 보관 기준을 따라요. 오류 정보는 Sentry 요금제의 보관 기간(현재 30일)이 지나면 자동으로 지워져요`,
   },
   {
     title: '삭제하는 방법',
@@ -90,9 +90,9 @@ const POLICY_ITEMS: PolicyItem[] = [
     title: '맡기는 곳',
     content: (
       <>
-        웹 서버 호스팅은 Vercel, API 서버 호스팅은 Railway, DB 호스팅은 Neon, 오류 수집은 Sentry에 맡겨요. Sentry가 다시
-        맡기는 곳은 <a href="https://sentry.io/legal/subprocessors/">Sentry 하위 처리자 목록</a>에 있어요. Google은
-        로그인 수단으로만 써요
+        웹·API 서버 호스팅은 Vercel, DB 호스팅은 Neon, 오류 수집은 Sentry에 맡겨요. Sentry가 다시 맡기는 곳은{' '}
+        <a href="https://sentry.io/legal/subprocessors/">Sentry 하위 처리자 목록</a>에 있어요. Google은 로그인
+        수단으로만 써요
       </>
     ),
   },
@@ -100,14 +100,13 @@ const POLICY_ITEMS: PolicyItem[] = [
     title: '해외로 옮기는 정보',
     content: (
       <>
-        위 정보는 서비스를 쓸 때마다 네트워크로 싱가포르·미국(Vercel Inc. · <EmailLink email="privacy@vercel.com" />, 웹
-        서버), 싱가포르·미국(Railway Corporation · <EmailLink email="privacy@railway.com" />, API 서버)과
-        싱가포르(Neon을 운영하는 Databricks Inc. · <EmailLink email="privacy@databricks.com" />, DB)에 보내 보관해요.
-        다만 접속 IP는 Neon(DB)에는 보내지 않아요. 오류 정보는 오류가 날 때마다 네트워크로 미국(Sentry를 운영하는
-        Functional Software, Inc. · <EmailLink email="compliance@sentry.io" />, 오류 수집)에 보내 보관해요. 이때
-        웹·앱에서 Sentry에 닿는 접속 IP는 국가·도시를 추정하는 데만 쓰고 저장하지 않아요. 쓰는 곳과 보관 기간은 위와
-        같아요. 이 방침에 알리고 옮겨요. 옮기는 것을 거부하려면 서비스를 쓰지 않거나 탈퇴하면 되고, 거부하면 서비스를 쓸
-        수 없어요
+        위 정보는 서비스를 쓸 때마다 네트워크로 싱가포르·미국(Vercel Inc. · <EmailLink email="privacy@vercel.com" />,
+        웹·API 서버)과 싱가포르(Neon을 운영하는 Databricks Inc. · <EmailLink email="privacy@databricks.com" />, DB)에
+        보내 보관해요. 다만 접속 IP는 Neon(DB)에는 보내지 않아요. 오류 정보는 오류가 날 때마다 네트워크로 미국(Sentry를
+        운영하는 Functional Software, Inc. · <EmailLink email="compliance@sentry.io" />, 오류 수집)에 보내 보관해요.
+        이때 웹·앱에서 Sentry에 닿는 접속 IP는 국가·도시를 추정하는 데만 쓰고 저장하지 않아요. 쓰는 곳과 보관 기간은
+        위와 같아요. 이 방침에 알리고 옮겨요. 옮기는 것을 거부하려면 서비스를 쓰지 않거나 탈퇴하면 되고, 거부하면
+        서비스를 쓸 수 없어요
       </>
     ),
     basis: ['개인정보 보호법 제28조의8 제1항 제3호 가목'],
