@@ -9,7 +9,7 @@ describe('createQueryClient()', () => {
       const client = createQueryClient(onUnauthorized);
       const error = createResponseError(UNAUTHORIZED_STATUS);
 
-      await expect(client.fetchQuery({queryKey: ['test'], queryFn: rejectWith(error)})).rejects.toBe(error);
+      await expect(client.query({queryKey: ['test'], queryFn: rejectWith(error)})).rejects.toBe(error);
 
       expect(onUnauthorized).toHaveBeenCalledTimes(1);
     });
@@ -32,7 +32,7 @@ describe('createQueryClient()', () => {
       const client = createQueryClient(onUnauthorized);
       const error = createResponseError(HTTP_STATUS.SERVER_ERROR);
 
-      await expect(client.fetchQuery({queryKey: ['test'], queryFn: rejectWith(error)})).rejects.toBe(error);
+      await expect(client.query({queryKey: ['test'], queryFn: rejectWith(error)})).rejects.toBe(error);
 
       expect(onUnauthorized).not.toHaveBeenCalled();
     });
