@@ -2,11 +2,6 @@
   padding: 0 var(--spacing-page-x-mobile) var(--spacing-2xl);
 }
 
-.article,
-.article * {
-  word-break: keep-all;
-}
-
 .section + .section {
   margin-top: var(--spacing-lg);
 }

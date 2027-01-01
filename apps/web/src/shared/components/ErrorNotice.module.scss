@@ -46,9 +46,3 @@ $viewportHeight: 100dvh;
   color: var(--color-fg-secondary);
   text-decoration: underline;
 }
-
-.main .frame,
-.main .frame * {
-  word-break: keep-all;
-  overflow-wrap: anywhere;
-}
