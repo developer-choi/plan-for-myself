@@ -41,7 +41,7 @@ export default function Page() {
         <SubPageHeader exit={{href: ENTRY_URL, icon: HomeIcon}} title={PRIVACY_POLICY_LABEL} />
         <main className={styles.body}>
           <Card>
-            <article className={classNames(typography.body1, styles.article)}>
+            <article className={typography.body1}>
               {POLICY_ITEMS.map(({title, content, basis}) => (
                 <PolicySection key={title} title={title}>
                   <p className={styles.content}>{content}</p>

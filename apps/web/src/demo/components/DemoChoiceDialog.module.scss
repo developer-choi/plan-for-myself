@@ -9,7 +9,6 @@
   margin-bottom: var(--spacing-md);
   color: var(--color-fg-default);
   text-align: center;
-  word-break: keep-all;
 
   /* 열릴 때 포커스를 받는 자리일 뿐 누르는 요소가 아니라 링을 그리지 않는다 */
   &:focus {
@@ -22,7 +21,6 @@
   margin-bottom: var(--spacing-md);
   color: var(--color-fg-secondary);
   text-align: center;
-  word-break: keep-all;
 }
 
 .options {
