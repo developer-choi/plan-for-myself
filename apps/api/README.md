@@ -7,7 +7,8 @@
 Vercel 프로젝트 `plan-for-myself-api`(Root Directory `apps/api`)가 이 서버를 Vercel Functions 하나로 배포한다. 빌드·함수·cron 설정은 `vercel.json`이 정한다.
 
 - `master`에 푸시하면 Production 배포가 돌아 `https://plan-for-myself-api.vercel.app`에 연결된다. 다른 브랜치는 푸시마다 Preview 배포가 돌고, Preview 주소는 Vercel 로그인을 거쳐야 열린다
-- 빌드는 `yarn build`(tsdown)로 `dist/`에 번들을 만들고, 함수 `api/index.mjs`가 `dist/vercel.mjs`를 그대로 내보낸다. 모든 경로가 이 함수로 간다.
+- 빌드는 `yarn build`(tsdown)로 `dist/`에 번들을 만들고, 함수 `api/index.mjs`가 `dist/vercel.mjs`를 그대로 내보낸다. 모든 경로가 이 함수로 간다
+- 번들을 만든 뒤 `dist/vercel.mjs`를 한 번 실행해 서버가 초기화되는지 본다. 환경변수가 빠졌거나 값이 틀리면 빌드가 실패해 이전 배포가 계속 돈다. 마이그레이션보다 먼저 확인하므로 켜지지 않는 배포는 DB도 바꾸지 않는다
 - Vercel의 NestJS 기본 빌드는 사용하지 않는다(`framework: null`). 파일마다 따로 변환해 확장자 없는 ESM import와 TS 원본인 shared 패키지를 읽지 못한다
 - Preview 배포를 Production으로 올릴 때는 배포 목록의 Promote to Production을 쓴다. Production 환경변수로 다시 빌드한다
 
@@ -23,7 +24,7 @@ Vercel 프로젝트 `plan-for-myself-api`(Root Directory `apps/api`)가 이 서�
 | `CORS_ORIGINS`                 | 운영·QA·검증 중인 웹 Preview의 출처                    |
 | `CRON_SECRET`                  | 16자 이상. Vercel Cron이 요청에 실어 보낸다            |
 
-- 서버가 새로 요구하는 변수는 머지 전에 넣는다. 값이 없으면 새 배포가 기동에 실패한다
+- 서버가 새로 요구하는 변수는 머지 전에 넣는다. 값이 없으면 새 배포의 빌드가 실패한다
 - Preview는 Production과 같은 DB를 사용하고, 마이그레이션은 Production 빌드에서만 돈다. 테이블을 바꾸는 브랜치의 Preview는 바뀌기 전 테이블에 연결된다
 - `AUTH_SECRET`은 이 서버가 앱 토큰을 서명·검증하는 키로, 웹과 다른 32바이트 이상 값이다
 - `CORS_ORIGINS`는 쉼표로 구분한 출처 목록이고, 각 출처는 브라우저가 보내는 `Origin` 헤더와 글자까지 같아야 한다. 끝 슬래시·경로·대문자·기본 포트 표기가 있으면 서버가 뜨지 않는다. 웹 Preview는 배포마다 바뀌는 주소 대신 브랜치 고정 별칭(`…-git-<브랜치>-….vercel.app`)을 넣는다
