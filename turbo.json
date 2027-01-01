@@ -2,6 +2,7 @@
   "$schema": "https://turborepo.com/schema.json",
   "ui": "tui",
   "globalPassThroughEnv": ["ENABLE_EXPERIMENTAL_COREPACK"],
+  "globalDependencies": ["eslint.config.base.mts", "tsconfig.base.json"],
   "tasks": {
     "build": {
       "dependsOn": ["^build"],
